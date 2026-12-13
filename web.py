@@ -11,6 +11,12 @@ from livekit import api
 
 load_dotenv()
 
+STATIC_DIR = Path(__file__).with_name("static")
+STATIC_FILES = {
+    "/static/styles.css": ("styles.css", "text/css; charset=utf-8"),
+    "/static/app.js": ("app.js", "text/javascript; charset=utf-8"),
+}
+
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -30,8 +36,11 @@ class Handler(BaseHTTPRequestHandler):
                 "application/json",
             )
         elif self.path == "/":
-            body = Path(__file__).with_name("index.html").read_bytes()
+            body = (STATIC_DIR / "index.html").read_bytes()
             kind = "text/html; charset=utf-8"
+        elif self.path in STATIC_FILES:
+            filename, kind = STATIC_FILES[self.path]
+            body = (STATIC_DIR / filename).read_bytes()
         else:
             self.send_error(404)
             return

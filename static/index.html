@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>Voxifiy — Voice Agent</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.css">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><span class="brand-mark">V</span> Voxifiy</div>
+    <h1>Talk naturally.<br><span>Hear instantly.</span></h1>
+    <p>Start conversation and speak freely. Voxifiy listens, thinks, and responds in real time.</p>
+  </header>
+  <section class="shell" aria-label="Voice conversation">
+    <div class="control-bar">
+      <div class="status" id="status-wrap">
+        <span class="status-dot"></span>
+        <span id="status">Ready to connect</span>
+        <span class="listening-wave" id="listening-wave" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+      </div>
+      <button id="btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8"/>
+        </svg>
+        <span>Start talking</span>
+      </button>
+    </div>
+    <div class="conversation">
+      <div id="log">
+        <div class="empty">
+          <div>
+            <span class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M8 10v4M12 7v10M16 9v6M4 11v2M20 11v2"/>
+              </svg>
+            </span>
+            <strong>Your conversation starts here</strong>
+            <span>Tap Start talking and say hello.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="meta">Last reply delay <strong id="delay">—</strong></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.15.16/dist/livekit-client.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
