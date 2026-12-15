@@ -26,7 +26,10 @@ async def entrypoint(ctx: agents.JobContext):
                 "Never invent words from silence or background noise."
             ),
         ),
-        llm=groq.LLM(model="qwen/qwen3.8-27b"),
+        llm=groq.LLM(
+            model="qwen/qwen3.8-27b",
+            reasoning_effort="none",
+        ),
         tts=groq.TTS(model="canopylabs/orpheus-v1-english", voice="autumn"),
     )
     tasks = set()

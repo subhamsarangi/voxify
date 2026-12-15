@@ -5,7 +5,7 @@ from livekit.agents import Agent, llm
 from livekit.agents.voice.agent import ModelSettings
 
 from .schemas import VoiceReply
-from .streaming import bounded_tts_text
+from .streaming import bounded_tts_text, strip_tool_call_markup
 
 
 class VoiceAgent(Agent):
@@ -20,18 +20,28 @@ class VoiceAgent(Agent):
 
         conn_options = activity.session.conn_options.llm_conn_options
         reply_parts = []
+        visible_parts = []
         async with activity.llm.chat(
             chat_ctx=chat_ctx,
             tools=tools,
-            tool_choice=model_settings.tool_choice,
+            tool_choice="none",
             conn_options=conn_options,
         ) as stream:
-            async for chunk in stream:
-                if chunk.delta and chunk.delta.content:
-                    reply_parts.append(chunk.delta.content)
-                    yield chunk.delta.content
+            async def reply_chunks() -> AsyncIterable[str]:
+                async for chunk in stream:
+                    if chunk.delta and chunk.delta.content:
+                        reply_parts.append(chunk.delta.content)
+                        yield chunk.delta.content
 
-        VoiceReply.model_validate({"reply": "".join(reply_parts)})
+            async for reply in strip_tool_call_markup(reply_chunks()):
+                visible_parts.append(reply)
+                yield reply
+
+        reply = "".join(reply_parts)
+        if reply:
+            VoiceReply.model_validate({"reply": reply})
+        if not visible_parts:
+            yield "I couldn't generate a response. Please ask again."
 
     async def tts_node(
         self,

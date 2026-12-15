@@ -4,6 +4,42 @@ from collections.abc import AsyncIterable
 from .schemas import VoiceReply
 
 
+async def strip_tool_call_markup(chunks: AsyncIterable[str]) -> AsyncIterable[str]:
+    buffer = ""
+    inside_tool_call = False
+    open_tag = "<tool_call>"
+    close_tag = "</tool_call>"
+
+    async for chunk in chunks:
+        buffer += chunk
+        while buffer:
+            if inside_tool_call:
+                close_at = buffer.find(close_tag)
+                if close_at < 0:
+                    keep = len(close_tag) - 1
+                    buffer = buffer[-keep:] if len(buffer) >= keep else buffer
+                    break
+                buffer = buffer[close_at + len(close_tag) :]
+                inside_tool_call = False
+                continue
+
+            open_at = buffer.find(open_tag)
+            if open_at < 0:
+                safe_length = max(0, len(buffer) - len(open_tag) + 1)
+                if safe_length:
+                    yield buffer[:safe_length]
+                    buffer = buffer[safe_length:]
+                break
+
+            if open_at:
+                yield buffer[:open_at]
+            buffer = buffer[open_at + len(open_tag) :]
+            inside_tool_call = True
+
+    if buffer and not inside_tool_call and not open_tag.startswith(buffer):
+        yield buffer
+
+
 async def stream_reply_json(chunks: AsyncIterable[str]) -> AsyncIterable[str]:
     buffer = ""
     started = False
