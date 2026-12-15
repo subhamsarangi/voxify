@@ -1,8 +1,8 @@
 import asyncio
 import unittest
 
-from src.voxifiy.schemas import VoiceReply
-from src.voxifiy.streaming import bounded_tts_text
+from src.voxify.schemas import VoiceReply
+from src.voxify.streaming import bounded_tts_text
 
 
 async def collect(text):

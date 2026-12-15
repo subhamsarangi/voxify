@@ -29,12 +29,12 @@ function showSkeleton(id, who) {
   const content = message.querySelector(".content");
   message.querySelector(".avatar").textContent = who === "you" ? "YOU" : "AI";
   message.querySelector(".label").textContent =
-    who === "you" ? "You" : "Voxifiy";
+    who === "you" ? "You" : "voxify";
   content.textContent = "";
   content.innerHTML =
     who === "you"
       ? '<span class="skeleton-lines" aria-label="Listening"><span class="skeleton-line"></span><span class="skeleton-line"></span><span class="skeleton-line"></span></span>'
-      : '<span class="typing-dots" aria-label="Voxifiy is responding"><span></span><span></span><span></span></span>';
+      : '<span class="typing-dots" aria-label="voxify is responding"><span></span><span></span><span></span></span>';
   scrollConversation();
 }
 
@@ -42,7 +42,7 @@ function show(id, who, text) {
   const message = createMessage(id, who);
   message.querySelector(".avatar").textContent = who === "you" ? "YOU" : "AI";
   message.querySelector(".label").textContent =
-    who === "you" ? "You" : "Voxifiy";
+    who === "you" ? "You" : "voxify";
   message.querySelector(".content").textContent = text;
   scrollConversation();
 }

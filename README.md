@@ -1,6 +1,6 @@
 # Voice POC (English only, fake data only)
 
-Voxifiy is a real-time voice assistant that translates clinician speech into
+voxify is a real-time voice assistant that translates clinician speech into
 plain English for laypeople. It explains medical terms, answers questions
 about the clinician's statements, and keeps responses short and conversational.
 
@@ -9,7 +9,7 @@ Needs: uv, browser, mic, headphones, free Groq key.
 ## Project layout
 
 - `agent.py` — LiveKit agent entrypoint
-- `src/voxifiy/` — agent logic, prompt, schema, and streaming helpers
+- `src/voxify/` — agent logic, prompt, schema, and streaming helpers
 - `web.py` — local web server and LiveKit token endpoint
 - `static/` — browser HTML, CSS, and JavaScript
 - `tests/` — focused agent tests

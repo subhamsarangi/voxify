@@ -1,1 +1,1 @@
-"""Voxifiy tests."""
+"""voxify tests."""
